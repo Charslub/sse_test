@@ -26,6 +26,9 @@ SECRET_KEY = 'django-insecure-9ptpeli8qt01!n=u#f-27ofb0t0^$i@4gl0$959w=$vey47x-k
 # ENVIRONMENT_CONFIG
 ENVIRONMENT = os.getenv('MODEL_MALL_ENV', 'development')
 
+# SERVICE_ROLE_CONFIG - 支持同一套代码启动不同角色的服务
+SERVICE_ROLE = os.getenv('SERVICE_ROLE', 'full')  # full: 完整服务(A+B), a_service: 仅A服务, b_service: 仅B服务
+
 # 读取 YAML 文件
 with open(os.path.join(BASE_DIR, 'config.yaml'), 'r') as file:
     config = yaml.safe_load(file)
